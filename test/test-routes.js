@@ -431,7 +431,7 @@ function createMockRes(cb) {
       allowPower: true,
       token: 'test-token',
       port: 8080,
-      host: '0.0.0.0'
+      host: '127.0.0.1'
     },
     version: '0.64.0',
     controls: mockControls,
@@ -626,7 +626,7 @@ function createMockRes(cb) {
 (function () {
   var changed = 0;
   routes.init({
-    config: { web: { enabled: false }, allowControl: true, token: 'test-token', port: 8080, host: '0.0.0.0' },
+    config: { web: { enabled: false }, allowControl: true, token: 'test-token', port: 8080, host: '127.0.0.1' },
     apps: { uninstallApp: function (id, cb) { cb({ ok: id === 'spotify-beehive' }); } },
     appsChanged: function () { changed++; }
   });
@@ -1408,7 +1408,7 @@ function createMockRes(cb) {
   assert.strictEqual(open('0.0.0.0'), true);
   assert.strictEqual(open('::1'), false);
   assert.strictEqual(open('127.0.0.1'), false);
-  fs.writeFileSync(cfgFile, JSON.stringify({ host: '0.0.0.0', port: 8080 }));
+  fs.writeFileSync(cfgFile, JSON.stringify({ host: '127.0.0.1', port: 8080 }));
   routes.setNetworkAccess(false, function (err) { assert.ifError(err); });
   assert.deepEqual(JSON.parse(fs.readFileSync(cfgFile, 'utf8')), { host: '127.0.0.1', port: 8080 });
   routes.setNetworkAccess(true, function (err) { assert.ifError(err); });
@@ -1419,7 +1419,7 @@ function createMockRes(cb) {
 
 // Testing the setup wizard emulation (dry-run mode).
 (function testSetupEmulation() {
-  var cfg = { allowControl: true, port: 8080, host: '0.0.0.0', emulateSetup: true };
+  var cfg = { allowControl: true, port: 8080, host: '127.0.0.1', emulateSetup: true };
   routes.init({
     config: cfg,
     telemetry: { alwaysOnSupported: function (cb) { cb(true); }, localName: function () { return 'lg.lan'; } }

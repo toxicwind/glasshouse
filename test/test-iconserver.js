@@ -74,7 +74,7 @@ iconServer.start(function (err, started) {
   console.log('  ✓ app ids are checked before anything is looked up');
 
   freePort(function (basePort) {
-    var config = { port: basePort - 2, iconServer: true, host: '0.0.0.0' };
+    var config = { port: basePort - 2, iconServer: true, host: '127.0.0.1' };
     iconServer.init({ config: config, apps: fakeApps });
     iconServer.start(function (err2, started2) {
       assert.ifError(err2);

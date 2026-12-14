@@ -201,7 +201,7 @@ async function main() {
   const cfg = path.join(root, 'var/lib/tvweb/config.json');
   fs.writeFileSync(cfg, JSON.stringify({
     port: chosenPort,
-    host: '0.0.0.0',
+    host: '127.0.0.1',
     allowControl: true,
     allowPower: true,
     allowExperimentalHome: true,

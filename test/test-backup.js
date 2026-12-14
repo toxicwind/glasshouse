@@ -90,7 +90,7 @@ var PENDING = require('path').join(require('os').tmpdir(), 'gh-restore-apps-earl
       ntp: { server: '192.168.8.2', port: 123 },
       history: { enabled: true },
       prometheus: { enabled: 'yes' },
-      token: 'other', port: 9999, allowControl: false, host: '0.0.0.0',
+      token: 'other', port: 9999, allowControl: false, host: '127.0.0.1',
       mqtt: { topicPrefix: 'lgtv' }, allowNetworkDebugger: true
     }
   }, function (r) {
